@@ -774,20 +774,20 @@ func main() {
 
 		rcg, err := sclient.Bucket("gce_tcb_integrity").Object(fmt.Sprintf("ovmf_x64_csm/%s.fd", hex.EncodeToString(uefiGolden.GetDigest()))).NewReader(ctx)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "Object(%q).NewReader: %w", hex.EncodeToString(uefiGolden.GetDigest()), err)
+			fmt.Fprintf(os.Stderr, "Object(%q).NewReader: %v", hex.EncodeToString(uefiGolden.GetDigest()), err)
 			os.Exit(1)
 		}
 		defer rcg.Close()
 		uefiBytes, err = io.ReadAll(rcg)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "io.ReadAll: %w", err)
+			fmt.Fprintf(os.Stderr, "io.ReadAll: %v", err)
 			os.Exit(1)
 		}
 	} else {
 		fmt.Printf("- reading local uefi binary %s\n", *uefiFile)
 		uefiBytes, err = os.ReadFile(*uefiFile)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "error reading uefi: %w", err)
+			fmt.Fprintf(os.Stderr, "error reading uefi: %v", err)
 			os.Exit(1)
 		}
 	}
@@ -879,7 +879,7 @@ func main() {
 		KeyUsages: []x509.ExtKeyUsage{x509.ExtKeyUsageAny},
 	}
 	if _, err := leafCert.Verify(opts); err != nil {
-		fmt.Fprintf(os.Stderr, "certificate verification failed: %w", err)
+		fmt.Fprintf(os.Stderr, "certificate verification failed: %v", err)
 		os.Exit(1)
 	}
 
